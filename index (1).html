@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quicky — Free File Tools, Beautifully Simple</title>
+<meta name="description" content="Free, fast, no-signup tools: Word to PDF, PDF to Word, JPG converter, QR scanner & generator, word counter and Word editor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%230E9E9A'/></svg>">
+</head>
+<body>
+
+<div class="bg-blobs" aria-hidden="true">
+  <span class="blob blob-teal"></span>
+  <span class="blob blob-coral"></span>
+  <span class="blob blob-mango"></span>
+</div>
+
+<header class="nav">
+  <a class="logo" href="#top"><span class="logo-dot"></span>Quicky<span class="logo-tld">.tools</span></a>
+  <nav>
+    <a href="#tools">Tools</a>
+    <a href="#tools">How it works</a>
+    <a href="#tools" class="nav-cta">Start free</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO (bento lead card) ============ -->
+  <section class="bento-grid" id="tools">
+
+    <article class="card hero reveal span-7">
+      <div class="hero-badge">Free forever · No sign-up · No uploads to any server</div>
+      <h1>Every tiny file tool,<br><em>one tropical desk.</em></h1>
+      <p class="hero-sub">Convert, scan, count and edit — right in your browser. Quicky runs 100% client-side, so your files never leave your device.</p>
+      <div class="hero-cta">
+        <a href="#word-counter" class="btn btn-primary">Try a tool ↓</a>
+        <a href="#edit-word" class="btn btn-ghost">Edit a document</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-count="7">0</span><span class="stat-label">free tools</span></div>
+        <div class="stat"><span class="stat-num" data-count="0">0</span><span class="stat-label">files stored</span></div>
+        <div class="stat"><span class="stat-num" data-count="100">0</span><span class="stat-label">% private</span></div>
+      </div>
+    </article>
+
+    <article class="card reveal span-5 accent-teal mini-card">
+      <span class="mini-ico">✦</span>
+      <h3>Why Quicky?</h3>
+      <p>No queues, no watermarks, no accounts. Open the page, drop a file, done. Works offline once loaded.</p>
+    </article>
+
+    <article class="card reveal span-5 accent-coral mini-card">
+      <span class="mini-ico">◍</span>
+      <h3>Privacy by design</h3>
+      <p>All conversion happens on <strong>your device</strong> using your browser's engine. Nothing is ever sent anywhere.</p>
+    </article>
+
+  </section>
+
+  <!-- marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>WORD → PDF ✦ PDF → WORD ✦ JPG CONVERTER ✦ QR SCANNER ✦ QR GENERATOR ✦ WORD COUNTER ✦ WORD EDITOR ✦&nbsp;</span>
+      <span>WORD → PDF ✦ PDF → WORD ✦ JPG CONVERTER ✦ QR SCANNER ✦ QR GENERATOR ✦ WORD COUNTER ✦ WORD EDITOR ✦&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ============ TOOL CARDS ============ -->
+  <section class="bento-grid tools-grid">
+
+    <!-- WORD COUNTER -->
+    <article class="card tool reveal span-7" id="word-counter">
+      <header class="tool-head">
+        <span class="tool-num" style="--acc:#0E9E9A">01</span>
+        <div><h2>Word Counter</h2><p>Paste or type — stats update live.</p></div>
+      </header>
+      <textarea id="wc-input" class="tool-textarea" placeholder="Start typing or paste your text here…" spellcheck="false"></textarea>
+      <div class="chip-row">
+        <div class="chip"><strong id="wc-words">0</strong><span>words</span></div>
+        <div class="chip"><strong id="wc-chars">0</strong><span>characters</span></div>
+        <div class="chip"><strong id="wc-nospace">0</strong><span>no spaces</span></div>
+        <div class="chip"><strong id="wc-sent">0</strong><span>sentences</span></div>
+        <div class="chip"><strong id="wc-read">0s</strong><span>read time</span></div>
+      </div>
+    </article>
+
+    <!-- QR GENERATOR -->
+    <article class="card tool reveal span-5" id="qr-gen">
+      <header class="tool-head">
+        <span class="tool-num" style="--acc:#FF6B4A">02</span>
+        <div><h2>QR Generator</h2><p>Links, text, Wi-Fi — anything.</p></div>
+      </header>
+      <input id="qr-text" class="tool-input" type="text" placeholder="https://your-link.com or any text" value="https://quicky.tools">
+      <div class="tool-row">
+        <select id="qr-size" class="tool-select">
+          <option value="160">Small · 160px</option>
+          <option value="220" selected>Medium · 220px</option>
+          <option value="300">Large · 300px</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="qr-make">Generate</button>
+      </div>
+      <div class="qr-stage"><div id="qr-box" class="qr-box"></div></div>
+      <button class="btn btn-ghost btn-sm" id="qr-dl" disabled>Download PNG</button>
+    </article>
+
+    <!-- QR SCANNER -->
+    <article class="card tool reveal span-5" id="qr-scan">
+      <header class="tool-head">
+        <span class="tool-num" style="--acc:#FFB627">03</span>
+        <div><h2>QR Scanner</h2><p>Use your camera or upload an image.</p></div>
+      </header>
+      <div class="tool-row">
+        <button class="btn btn-primary btn-sm" id="scan-cam">Scan with camera</button>
+        <label class="btn btn-ghost btn-sm file-label">Upload image<input type="file" id="scan-file" accept="image/*" hidden></label>
+      </div>
+      <div class="scan-stage">
+        <video id="scan-video" playsinline muted hidden></video>
+        <canvas id="scan-canvas" hidden></canvas>
+        <p class="scan-hint" id="scan-hint">Camera feed will appear here</p>
+      </div>
+      <div class="scan-result" id="scan-result" hidden>
+        <span class="scan-ok">✓ Found</span>
+        <a id="scan-link" target="_blank" rel="noopener"></a>
+      </div>
+    </article>
+
+    <!-- JPG / IMAGE TOOLS -->
+    <article class="card tool reveal span-7" id="img-tool">
+      <header class="tool-head">
+        <span class="tool-num" style="--acc:#1E6F5C">04</span>
+        <div><h2>Image Converter</h2><p>JPG ⇄ PNG ⇄ WebP, resize instantly.</p></div>
+      </header>
+      <label class="dropzone" id="img-drop">
+        <input type="file" id="img-file" accept="image/*" hidden>
+        <span class="drop-ico">⇪</span>
+        <span>Drop an image here or <u>browse</u></span>
+      </label>
+      <div class="img-controls" id="img-controls" hidden>
+        <img id="img-preview" alt="preview">
+        <div class="img-options">
+          <label>Width (px)<input type="number" id="img-width" class="tool-input" min="16"></label>
+          <label>Format
+            <select id="img-format" class="tool-select">
+              <option value="image/jpeg" selected>JPG</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </label>
+          <label id="img-quality-row">Quality <span id="img-quality-val">0.9</span>
+            <input type="range" id="img-quality" min="0.4" max="1" step="0.05" value="0.9">
+          </label>
+          <button class="btn btn-primary btn-sm" id="img-convert">Convert & download</button>
+          <p class="fineprint" id="img-meta"></p>
+        </div>
+      </div>
+    </article>
+
+    <!-- WORD TO PDF -->
+    <article class="card tool reveal span-6" id="word2pdf">
+      <header class="tool-head">
+        <span class="tool-num" style="--acc:#0E9E9A">05</span>
+        <div><h2>Word → PDF</h2><p>.docx in, clean PDF out.</p></div>
+      </header>
+      <label class="dropzone">
+        <input type="file" id="w2p-file" accept=".docx" hidden>
+        <span class="drop-ico">Ⓦ</span>
+        <span>Drop a <b>.docx</b> file or <u>browse</u></span>
+      </label>
+      <div class="progress-wrap" id="w2p-progress" hidden><div class="progress-bar"></div></div>
+      <p class="fineprint" id="w2p-status"></p>
+    </article>
+
+    <!-- PDF TO WORD -->
+    <article class="card tool reveal span-6" id="pdf2word">
+      <header class="tool-head">
+        <span class="tool-num" style="--acc:#FF6B4A">06</span>
+        <div><h2>PDF → Word</h2><p>Extract text, get an editable .doc.</p></div>
+      </header>
+      <label class="dropzone">
+        <input type="file" id="p2w-file" accept=".pdf" hidden>
+        <span class="drop-ico">Ⓟ</span>
+        <span>Drop a <b>.pdf</b> file or <u>browse</u></span>
+      </label>
+      <div class="progress-wrap" id="p2w-progress" hidden><div class="progress-bar"></div></div>
+      <p class="fineprint" id="p2w-status"></p>
+    </article>
+
+    <!-- EDIT WORD -->
+    <article class="card tool reveal span-7" id="edit-word">
+      <header class="tool-head">
+        <span class="tool-num" style="--acc:#FFB627">07</span>
+        <div><h2>Edit Word</h2><p>Draft here, export as .doc for MS Word.</p></div>
+      </header>
+      <div class="editor-toolbar">
+        <button data-cmd="bold" class="tb-btn"><b>B</b></button>
+        <button data-cmd="italic" class="tb-btn"><i>I</i></button>
+        <button data-cmd="underline" class="tb-btn"><u>U</u></button>
+        <button data-cmd="insertUnorderedList" class="tb-btn">• List</button>
+        <button data-cmd="insertOrderedList" class="tb-btn">1. List</button>
+        <button data-cmd="removeFormat" class="tb-btn">Clear</button>
+        <input type="text" id="doc-title" class="tool-input doc-title" placeholder="Document title (for filename)">
+      </div>
+      <div id="editor" class="editor" contenteditable="true" data-placeholder="Start writing your document…"></div>
+      <div class="tool-row">
+        <button class="btn btn-primary btn-sm" id="doc-export">Download as .doc</button>
+        <span class="fineprint" id="doc-count"></span>
+      </div>
+    </article>
+
+    <!-- TIPS CARD -->
+    <article class="card reveal span-5 accent-teal tips-card">
+      <h3 class="tips-title">Editor's notes ✦</h3>
+      <ul class="tips-list">
+        <li><b>Camera scanning</b> needs HTTPS or <code>localhost</code> — browsers block cameras on plain <code>file://</code> pages. Use the local server below.</li>
+        <li><b>Everything else works</b> by double-clicking <code>index.html</code>, no server needed.</li>
+        <li><b>Large PDFs?</b> Text extraction runs page by page — give it a second for 50+ page files.</li>
+      </ul>
+    </article>
+
+  </section>
+
+  <footer class="footer">
+    <p><span class="logo-dot"></span>Quicky — made with HTML, CSS &amp; vanilla JS. Your files never leave your browser.</p>
+  </footer>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
